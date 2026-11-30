@@ -20,6 +20,8 @@ An end-to-end **Data Science, Machine Learning & Business Analytics** project an
   - `failed_call_rate` (`drop_blk_Mean / (attempt_Mean + 1)`) — normalized dropped/blocked call friction.
   - `recent_vs_6m_mou_ratio` (`(avg3mou + 1) / (avg6mou + 1)`) — recent 3-month minute momentum vs. 6-month baseline.
 - **4. Modeling & Validation:** Benchmarked a regularized **Logistic Regression** baseline against an **XGBoost Classifier** on a stratified 70/30 train-test split (**30,000** test subscribers).
+- ![XGBoost Confusion Matrix and Top Features](1000481787_2.jpg)
+- 
 
 ---
 
