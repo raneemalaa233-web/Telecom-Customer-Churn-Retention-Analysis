@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Retention & Equipment Upgrade Proposal — Company A</title>
+<style>
+  @page {
+    size: 297mm 210mm;
+    margin: 0;
+  }
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  :root {
+    --bg-canvas: #070b14;
+    --slide-dark: #0d1321;
+    --slide-card: #151e32;
+    --accent-gold: #f5b700;
+    --accent-gold-light: #ffd147;
+    --accent-teal: #14b8a6;
+    --text-light: #f8fafc;
+    --text-muted: #cbd5e1;
+    --border-dark: rgba(245, 183, 0, 0.25);
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text-light);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top Control Bar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13, 19, 33, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-dark);
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .toolbar-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent-gold);
+    display: block;
+  }
+  .toolbar-sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+  .toolbar-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, #f5b700, #d99b00);
+    color: #0d1321;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(245, 183, 0, 0.35);
+    transition: transform 0.15s ease;
+  }
+  .btn-gold:hover {
+    transform: translateY(-1px);
+  }
+
+  .deck-wrapper {
+    padding: 28px 16px 48px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+  }
+
+  /* Slide Container (Dark & Gold Theme matching Canva aesthetic) */
+  .slide {
+    width: 297mm;
+    height: 210mm;
+    background: radial-gradient(circle at 92% 12%, rgba(245, 183, 0, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 8% 88%, rgba(20, 184, 166, 0.10) 0%, transparent 45%),
+                linear-gradient(145deg, #0b101d 0%, #11192c 60%, #0d1321 100%);
+    border: 1px solid rgba(245, 183, 0, 0.22);
+    border-radius: 12px;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+    padding: 13mm 17mm 10mm 17mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #f5b700 0%, #14b8a6 65%, #f5b700 100%);
+  }
+
+  .slide-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  /* Cover Slide */
+  .cover-badge {
+    display: inline-block;
+    align-self: flex-start;
+    background: rgba(245, 183, 0, 0.15);
+    border: 1px solid rgba(245, 183, 0, 0.55);
+    color: var(--accent-gold-light);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 9.5pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .cover-title {
+    font-size: 27pt;
+    font-weight: 800;
+    line-height: 1.18;
+    color: #ffffff;
+    margin: 6px 0 4px 0;
+    max-width: 245mm;
+  }
+  .cover-title span {
+    color: var(--accent-gold);
+  }
+  .cover-subtitle {
+    font-size: 12pt;
+    line-height: 1.48;
+    color: var(--text-muted);
+    max-width: 230mm;
+    margin: 0;
+  }
+  .cover-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .kpi-circle-card {
+    background: rgba(21, 30, 50, 0.85);
+    border: 1px solid rgba(245, 183, 0, 0.3);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .gold-circle {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f5b700, #e09f00);
+    color: #0b101d;
+    font-weight: 900;
+    font-size: 12.5pt;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(245, 183, 0, 0.35);
+    margin-bottom: 8px;
+  }
+  .kpi-desc {
+    font-size: 9.2pt;
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+  .cover-meta {
+    margin-top: auto;
+    background: rgba(21, 30, 50, 0.9);
+    border-left: 4px solid var(--accent-gold);
+    padding: 11px 16px;
+    border-radius: 0 8px 8px 0;
+    font-size: 10pt;
+    line-height: 1.55;
+    color: #e2e8f0;
+  }
+
+  /* Standard Slide Header */
+  .header-block {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding-bottom: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .section-tag {
+    font-size: 8.8pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent-gold);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .slide-heading {
+    font-size: 17.5pt;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+  }
+  .header-pill {
+    background: rgba(245, 183, 0, 0.16);
+    color: var(--accent-gold-light);
+    border: 1px solid rgba(245, 183, 0, 0.45);
+    font-size: 8.5pt;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+
+  /* Typography & Lists */
+  p, li {
+    font-size: 10.2pt;
+    line-height: 1.48;
+    color: #e2e8f0;
+    margin: 0;
+  }
+  ul, ol {
+    padding-left: 18px;
+    margin: 0;
+  }
+  li + li {
+    margin-top: 7px;
+  }
+  strong {
+    color: #ffffff;
+  }
+  .gold-text {
+    color: var(--accent-gold-light);
+    font-weight: 700;
+  }
+  code {
+    background: rgba(20, 184, 166, 0.16);
+    color: #5eead4;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 9.2pt;
+    font-family: Consolas, Monaco, monospace;
+  }
+
+  /* Grids & Cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1.18fr;
+    gap: 16px;
+    align-items: center;
+    flex: 1;
+    min-height: 0;
+  }
+  .grid-2-equal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    flex: 1;
+    min-height: 0;
+  }
+  .dark-card {
+    background: rgba(21, 30, 50, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .dark-card h3 {
+    font-size: 11.2pt;
+    font-weight: 700;
+    color: var(--accent-gold-light);
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .dot-gold {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    display: inline-block;
+  }
+  .dot-teal {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-teal);
+    display: inline-block;
+  }
+
+  /* Chart Frame (White clean card with Gold top border so charts look crisp on dark slides) */
+  .chart-frame {
+    background: #ffffff;
+    border: 2px solid var(--accent-gold);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    color: #0f172a;
+  }
+  .chart-frame svg {
+    width: 100%;
+    height: auto;
+    max-height: 112mm;
+    display: block;
+  }
+  .chart-caption {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 6px;
+    text-align: center;
+  }
+
+  /* Callout Strip */
+  .callout {
+    background: rgba(245, 183, 0, 0.12);
+    border-left: 4px solid var(--accent-gold);
+    padding: 9px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 9.8pt;
+    color: #fef3c7;
+  }
+
+  /* Metric Strip */
+  .metric-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .metric-tile {
+    background: rgba(21, 30, 50, 0.92);
+    border: 1px solid rgba(245, 183, 0, 0.35);
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+  .metric-tile .m-val {
+    font-size: 14pt;
+    font-weight: 800;
+    color: var(--accent-gold);
+  }
+  .metric-tile .m-txt {
+    font-size: 8.8pt;
+    color: #cbd5e1;
+    margin-top: 3px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.4pt;
+    border-radius: 8px;
+    overflow: hidden;
+    background: rgba(21, 30, 50, 0.85);
+  }
+  th {
+    background: #1e293b;
+    color: var(--accent-gold-light);
+    text-align: left;
+    padding: 8px 10px;
+    font-weight: 700;
+    border-bottom: 1.5px solid var(--accent-gold);
+  }
+  td {
+    padding: 7.5px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    vertical-align: top;
+    line-height: 1.38;
+  }
+  tbody tr:nth-child(even) td {
+    background: rgba(15, 23, 42, 0.55);
+  }
+  tr.row-accent td {
+    background: rgba(245, 183, 0, 0.16) !important;
+    color: #ffffff;
+    font-weight: 700;
+    border-top: 1.5px solid var(--accent-gold);
+    border-bottom: 1.5px solid var(--accent-gold);
+  }
+
+  /* Footer */
+  .slide-footer {
+    flex-shrink: 0;
+    padding-top: 3.5mm;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5pt;
+    color: #94a3b8;
+  }
+
+  @media screen and (max-width: 1140px) {
+    .slide {
+      width: 100%;
+      height: auto;
+      min-height: 180mm;
+      padding: 18px;
+    }
+    .grid-2, .grid-2-equal, .cover-kpis, .metric-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    .toolbar {
+      display: none !important;
+    }
+    html, body {
+      background: #0b101d !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .deck-wrapper {
+      padding: 0 !important;
+      gap: 0 !important;
+    }
+    .slide {
+      margin: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      border: none !important;
+      break-after: page;
+      page-break-after: always;
+    }
+    .slide:last-child {
+      break-after: auto;
+      page-break-after: auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div>
+    <span class="toolbar-title">Raneem Alaa — Company A Business Proposal (12 Slides)</span>
+    <span class="toolbar-sub">Dark &amp; Gold Theme with Embedded Data Charts • Ready for PDF Export &amp; LinkedIn</span>
+  </div>
+  <div class="toolbar-actions">
+    <button class="btn-gold" onclick="window.print()">Save / Print as PDF</button>
+  </div>
+</div>
+
+<div class="deck-wrapper">
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide">
+    <div class="slide-body">
+      <div class="cover-badge">GCI World 2026 Final Project • Business Proposal</div>
+      <h1 class="cover-title">Customer Retention &amp; <span>Equipment Upgrade</span> Proposal for Company A</h1>
+      <p class="cover-subtitle">Predictive Churn Modeling &amp; Quantified Financial Impact Simulation Using Subscriber Usage and Device Lifecycle Analytics</p>
+
+      <div class="cover-kpis">
+        <div class="kpi-circle-card">
+          <div class="gold-circle">100K</div>
+          <div class="kpi-desc">Unified Subscriber Records</div>
+        </div>
+        <div class="kpi-circle-card">
+          <div class="gold-circle">49.56%</div>
+          <div class="kpi-desc">Observed Baseline Churn</div>
+        </div>
+        <div class="kpi-circle-card">
+          <div class="gold-circle">64.02%</div>
+          <div class="kpi-desc">XGBoost Holdout Accuracy</div>
+        </div>
+        <div class="kpi-circle-card">
+          <div class="gold-circle">+$319.8K</div>
+          <div class="kpi-desc">Projected 6-Month Net Gain</div>
+        </div>
+      </div>
+
+      <div class="cover-meta">
+        <strong>Prepared by:</strong> Raneem Alaa &nbsp;|&nbsp;
+        <strong>Dataset:</strong> <code>Client.csv</code> (50 cols) + <code>Record.csv</code> (51 cols) → 100 Features<br>
+        <strong>Market Context:</strong> Egyptian Wireless Telecommunications Sector &nbsp;|&nbsp;
+        <strong>Primary Model:</strong> Gradient Boosted Decision Trees (<code>XGBClassifier</code>)
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>Raneem Alaa • Data Analytics &amp; Machine Learning Portfolio</span>
+      <span>Slide 1 of 12</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 2: EXECUTIVE SUMMARY & MARKET CONTEXT -->
+  <section class="slide">
+    <div class="slide-body">
+      <div class="header-block">
+        <div>
+          <span class="section-tag">01 • Business Problem &amp; Market Context</span>
+          <h2 class="slide-heading">Protecting Recurring Revenue in a Saturated Wireless Market</h2>
+        </div>
+        <span class="header-pill">Strategic Context</span>
+      </div>
+
+      <div class="grid-2-equal">
+        <div class="dark-card">
+          <h3><span class="dot-gold"></span> Company A’s Core Challenge</h3>
+          <ul>
+            <li>Company A serves <span class="gold-text">100,000 wireless subscribers</span> where customer acquisition costs far exceed retention spend.</li>
+            <li>Blanket retention discounts erode <strong>Average Revenue Per User (ARPU)</strong> by subsidizing subscribers who would stay organically.</li>
+            <li><strong>Objective:</strong> Predict high-risk customers early and deploy targeted device upgrade and bundle right-sizing offers.</li>
+          </ul>
+        </div>
+        <div class="dark-card">
+          <h3><span class="dot-teal"></span> Local Telecom Dynamics (Egypt Context)</h3>
+          <ul>
+            <li><strong>Multi-SIM Saturation:</strong> Four major operators compete in a market exceeding 100% SIM penetration (NTRA), making primary-line retention essential.</li>
+            <li><strong>Tariff &amp; Overage Sensitivity:</strong> Subscribers react rapidly to out-of-bundle bill shock and declining monthly voice/data value.</li>
+            <li><strong>Actionable Focus:</strong> Separate behavioral voluntary churn from credit lapses so offers reach persuadable customers.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Strategic Shift:</strong> Transition from costly mass discounting to surgical, trigger-based retention targeting the <span class="gold-text">top 20% highest-risk cohort</span>.
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>Customer Retention &amp; Equipment Upgrade Proposal — Company A</span>
+      <span>Slide 2 of 12</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 3: DATA ARCHITECTURE & TARGET DISTRIBUTION -->
+  <section class="slide">
+    <div class="slide-body">
+      <div class="header-block">
+        <div>
+          <span class="section-tag">02 • Data Architecture &amp; Target Balance</span>
+          <h2 class="slide-heading">1:1 Customer Integration &amp; Balanced Attrition Classes</h2>
+        </div>
+        <span class="header-pill">100,000 × 100 Dataset</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="dark-card">
+          <h3><span class="dot-teal"></span> Dataset Integration Summary</h3>
+          <ul>
+            <li><strong>Inner Join on <code>Customer_ID</code>:</strong> Combined <code>Client.csv</code> (100,000 × 50) and <code>Record.csv</code> (100,000 × 51) into <span class="gold-text">100,000 rows and 100 columns</span>.</li>
+            <li><strong>Balanced Target Classes:</strong> Out of 100,000 subscribers, <span class="gold-text">50,440 (50.44%)</span> stayed (<code>churn = 0</code>) and <span class="gold-text">49,560 (49.56%)</span> churned (<code>churn = 1</code>).</li>
+            <li><strong>Modeling Advantage:</strong> Near-50/50 class balance enables reliable probability ranking without synthetic oversampling.</li>
+          </ul>
+        </div>
+
+        <div class="chart-frame">
+          <!-- High-Resolution Vector Recreation of Target Variable Distribution Chart -->
+          <svg viewBox="0 0 460 275" xmlns="http://www.w3.org/2000/svg">
+            <rect width="460" height="275" fill="#ffffff"/>
+            <text x="245" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Target Variable Distribution (churn)</text>
+            <!-- Grid lines -->
+            <line x1="75" y1="40" x2="430" y2="40" stroke="#e2e8f0" stroke-width="1"/>
+            <line x1="75" y1="80" x2="430" y2="80" stroke="#e2e8f0" stroke-width="1"/>
+            <line x1="75" y1="120" x2="430" y2="120" stroke="#e2e8f0" stroke-width="1"/>
+            <line x1="75" y1="160" x2="430" y2="160" stroke="#e2e8f0" stroke-width="1"/>
+            <line x1="75" y1="200" x2="430" y2="200" stroke="#e2e8f0" stroke-width="1"/>
+            <line x1="75" y1="240" x2="430" y2="240" stroke="#94a3b8" stroke-width="1.2"/>
+            <line x1="75" y1="40" x2="75" y2="240" stroke="#94a3b8" stroke-width="1.2"/>
+            <!-- Y Axis labels -->
+            <text x="68" y="44" text-anchor="end" font-size="10" fill="#475569">50,000</text>
+            <text x="68" y="84" text-anchor="end" font-size="10" fill="#475569">40,000</text>
+            <text x="68" y="124" text-anchor="end" font-size="10" fill="#475569">30,000</text>
+            <text x="68" y="164" text-anchor="end" font-size="10" fill="#475569">20,000</text>
+            <text x="68" y="204" text-anchor="end" font-size="10" fill="#475569">10,000</text>
+            <text x="68" y="244" text-anchor="end" font-size="10" fill="#475569">0</text>
+            <text x="20" y="140" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155" transform="rotate(-90 20 140)">Number of Customers</text>
+            <!-- Bars -->
+            <rect x="115" y="38.2" width="105" height="201.8" fill="#3b6cb7" rx="3"/>
+            <text x="167.5" y="135" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">50,440</text>
+            <text x="167.5" y="152" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e0f2fe">(50.44%)</text>
+
+            <rect x="275" y="41.8" width="105" height="198.2" fill="#dd8452" rx="3"/>
+            <text x="327.5" y="135" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">49,560</text>
+            <text x="327.5" y="152" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffedd5">(49.56%)</text>
+
+            <!-- X Axis labels -->
+            <text x="167.5" y="258" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Stayed (0)</text>
+            <text x="327.5" y="258" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Churned (1)</text>
+          </svg>
+          <div class="chart-caption">Figure 1: Target Variable Distribution — Stayed (50.44%) vs. Churned (49.56%)</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>Customer Retention &amp; Equipment Upgrade Proposal — Company A</span>
+      <span>Slide 3 of 12</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 4: DATA QUALITY & MISSINGNESS -->
+  <section class="slide">
+    <div class="slide-body">
+      <div class="header-block">
+        <div>
+          <span class="section-tag">03 • Data Quality &amp; Preprocessing Hygiene</span>
+          <h2 class="slide-heading">Systematic Handling of Missing Demographic &amp; Usage Fields</h2>
+        </div>
+        <span class="header-pill">Zero-Leakage Pipeline</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="dark-card">
+          <h3><span class="dot-gold"></span> Sparsity Diagnostics &amp; Cleaning Rules</h3>
+          <ul>
+            <li><strong>Demographic Missingness:</strong> Household attributes exhibit higher sparsity—led by <code>numbcars</code> (<span class="gold-text">~49.3%</span>), <code>dwllsize</code> (<span class="gold-text">~38.2%</span>), <code>HHstatin</code> (~37.9%), and <code>ownrent</code> (~33.7%).</li>
+            <li><strong>High Behavioral Completeness:</strong> Core billing, usage, and device metrics (<code>rev_Mean</code>, <code>mou_Mean</code>, <code>eqpdays</code>, <code>months</code>) have minimal missingness (&lt;3%).</li>
+            <li><strong>Strict Fold Isolation:</strong> Numeric features were imputed via median and categorical features via mode strictly inside the 70% training split.</li>
+          </ul>
+        </div>
+
+        <div class="chart-frame">
+          <!-- Vector Recreation of Top 20 Columns by Missing Percentage -->
+          <svg viewBox="0 0 470 285" xmlns="http://www.w3.org/2000/svg">
+            <rect width="470" height="285" fill="#ffffff"/>
+            <text x="260" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Top 20 Columns by Missing Percentage</text>
+            <!-- Grid lines (0% to 50%, width 340px -> 6.8px per %) -->
+            <line x1="100" y1="26" x2="100" y2="255" stroke="#94a3b8" stroke-width="1"/>
+            <line x1="168" y1="26" x2="168" y2="255" stroke="#e2e8f0" stroke-width="1"/>
+            <line x1="236" y1="26" x2="236" y2="255" stroke="#e2e8f0" stroke-width="1"/>
+            <line x1="304" y1="26" x2="304" y2="255" stroke="#e2e8f0" stroke-width="1"/>
+            <line x1="372" y1="26" x2="372" y2="255" stroke="#e2e8f0" stroke-width="1"/>
+            <line x1="440" y1="26" x2="440" y2="255" stroke="#e2e8f0" stroke-width="1"/>
+            <line x1="100" y1="255" x2="445" y2="255" stroke="#94a3b8" stroke-width="1"/>
+
+            <!-- Bars -->
+            <g font-size="8.5" fill="#334155" text-anchor="end">
+              <text x="95" y="36">numbcars</text><rect x="100" y="28" width="335" height="8.5" fill="#3b1c54" rx="1.5"/>
+              <text x="95" y="47.5">dwllsize</text><rect x="100" y="39.5" width="260" height="8.5" fill="#422866" rx="1.5"/>
+              <text x="95" y="59">HHstatin</text><rect x="100" y="51" width="257" height="8.5" fill="#463475" rx="1.5"/>
+              <text x="95" y="70.5">ownrent</text><rect x="100" y="62.5" width="229" height="8.5" fill="#454282" rx="1.5"/>
+              <text x="95" y="82">dwlltype</text><rect x="100" y="74" width="217" height="8.5" fill="#3f518a" rx="1.5"/>
+              <text x="95" y="93.5">lor</text><rect x="100" y="85.5" width="205" height="8.5" fill="#38608d" rx="1.5"/>
+              <text x="95" y="105">income</text><rect x="100" y="97" width="173" height="8.5" fill="#316e8e" rx="1.5"/>
+              <text x="95" y="116.5">adults</text><rect x="100" y="108.5" width="156" height="8.5" fill="#2b7b8e" rx="1.5"/>
+              <text x="95" y="128">infobase</text><rect x="100" y="120" width="150" height="8.5" fill="#25888d" rx="1.5"/>
+              <text x="95" y="139.5">hnd_webcap</text><rect x="100" y="131.5" width="70" height="8.5" fill="#22958b" rx="1.5"/>
+              <text x="95" y="151">prizm_social</text><rect x="100" y="143" width="51" height="8.5" fill="#26a286" rx="1.5"/>
+              <text x="95" y="162.5">avg6mou</text><rect x="100" y="154.5" width="19" height="8.5" fill="#34af7e" rx="1.5"/>
+              <text x="95" y="174">avg6qty</text><rect x="100" y="166" width="19" height="8.5" fill="#48bb73" rx="1.5"/>
+              <text x="95" y="185.5">avg6rev</text><rect x="100" y="177.5" width="19" height="8.5" fill="#61c665" rx="1.5"/>
+              <text x="95" y="197">truck</text><rect x="100" y="189" width="11" height="8.5" fill="#7ed054" rx="1.5"/>
+              <text x="95" y="208.5">rv</text><rect x="100" y="200.5" width="11" height="8.5" fill="#9cd842" rx="1.5"/>
+              <text x="95" y="220">kid11_15</text><rect x="100" y="212" width="11" height="8.5" fill="#bade32" rx="1.5"/>
+              <text x="95" y="231.5">kid16_17</text><rect x="100" y="223.5" width="11" height="8.5" fill="#d6e228" rx="1.5"/>
+              <text x="95" y="243">marital</text><rect x="100" y="235" width="11" height="8.5" fill="#efe524" rx="1.5"/>
+            </g>
+
+            <!-- X axis ticks -->
+            <g font-size="9" fill="#475569" text-anchor="middle">
+              <text x="100" y="267">0%</text>
+              <text x="168" y="267">10%</text>
+              <text x="236" y="267">20%</text>
+              <text x="304" y="267">30%</text>
+              <text x="372" y="267">40%</text>
+              <text x="440" y="267">50%</text>
+            </g>
+            <text x="270" y="280" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">Missing Values (%)</text>
+          </svg>
+          <div class="chart-caption">Figure 2: Top Columns Ranked by Percentage of Missing Values</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>Customer Retention &amp; Equipment Upgrade Proposal — Company A</span>
+      <span>Slide 4 of 12</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 5: EXPLORATORY DATA ANALYSIS -->
+  <section class="slide">
+    <div class="slide-body">
+      <div class="header-block">
+        <div>
+          <span class="section-tag">04 • Exploratory Data Analysis (EDA)</span>
+          <h2 class="slide-heading">Ageing Equipment &amp; Usage Drops Drive Voluntary Churn</h2>
+        </div>
+        <span class="header-pill">Key Behavioral Signal</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="dark-card">
+          <h3><span class="dot-teal"></span> Empirical Patterns Across 100K Users</h3>
+          <ul>
+            <li><strong>Equipment Age (<code>eqpdays</code>):</strong> Churned users hold noticeably older devices on average (<span class="gold-text">421 days</span>) vs. retained users (<span class="gold-text">363 days</span>).</li>
+            <li><strong>Quartile Churn Escalation:</strong> Churn rises monotonically across device-age quartiles—from <span class="gold-text">~40.6%</span> in Q1 (≤212d) to <span class="gold-text">&gt;55.5%</span> in Q3–Q4 (&gt;342d).</li>
+            <li><strong>Usage Momentum (<code>change_mou</code>):</strong> Churned users exhibit a steeper median drop in monthly minutes (<span class="gold-text">-10.0%</span> vs. <span class="gold-text">-3.0%</span>).</li>
+            <li><strong>Tenure (<code>months</code>):</strong> Mean account age is similar (~19.0m vs. 18.6m), confirming device age is the sharper trigger.</li>
+          </ul>
+        </div>
+
+        <div class="chart-frame">
+          <!-- Vector Chart of Churn Rate (%) by Equipment Age Quartile & Key Averages -->
+          <svg viewBox="0 0 470 280" xmlns="http://www.w3.org/2000/svg">
+            <rect width="470" height="280" fill="#ffffff"/>
+            <text x="250" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Churn Rate (%) by Equipment Age Quartile (eqp_quantile)</text>
+            <!-- Grid lines (0% to 60%, height 180px -> 3px per %) -->
+            <line x1="65" y1="45" x2="445" y2="45" stroke="#e2e8f0" stroke-width="1"/>
+            <line x1="65" y1="75" x2="445" y2="75" stroke="#e2e8f0" stroke-width="1"/>
+            <line x1="65" y1="105" x2="445" y2="105" stroke="#e2e8f0" stroke-width="1"/>
+            <line x1="65" y1="135" x2="445" y2="135" stroke="#e2e8f0" stroke-width="1"/>
+            <line x1="65" y1="165" x2="445" y2="165" stroke="#e2e8f0" stroke-width="1"/>
+            <line x1="65" y1="195" x2="445" y2="195" stroke="#e2e8f0" stroke-width="1"/>
+            <line x1="65" y1="225" x2="445" y2="225" stroke="#94a3b8" stroke-width="1.2"/>
+            <line x1="65" y1="45" x2="65" y2="225" stroke="#94a3b8" stroke-width="1.2"/>
+
+            <!-- Y Labels -->
+            <g font-size="9.5" fill="#475569" text-anchor="end">
+              <text x="58" y="49">60%</text>
+              <text x="58" y="79">50%</text>
+              <text x="58" y="109">40%</text>
+              <text x="58" y="139">30%</text>
+              <text x="58" y="169">20%</text>
+              <text x="58" y="199">10%</text>
+              <text x="58" y="229">0%</text>
+            </g>
+            <text x="20" y="135" text-anchor="middle" font-size="10" font-weight="600" fill="#334155" transform="rotate(-90 20 135)">Churn Rate (%)</text>
+
+            <!-- Quartile Bars (40.6%, 46.8%, 55.2%, 55.8%) -->
+            <rect x="92" y="103.2" width="60" height="121.8" fill="#419d57" rx="3"/>
+            <text x="122" y="96" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">40.6%</text>
+
+            <rect x="182" y="84.6" width="60" height="140.4" fill="#368f4d" rx="3"/>
+            <text x="212" y="78" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">46.8%</text>
+
+            <rect x="272" y="59.4" width="60" height="165.6" fill="#2b7e42" rx="3"/>
+            <text x="302" y="53" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">55.2%</text>
+
+            <rect x="362" y="57.6" width="60" height="167.4" fill="#1f6b35" rx="3"/>
+            <text x="392" y="51" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">55.8%</text>
+
+            <!-- X Labels -->
+            <g font-size="9" font-weight="600" fill="#334155" text-anchor="middle">
+              <text x="122" y="242">Q1: ≤ 212d</text>
+              <text x="212" y="242">Q2: 213–342d</text>
+              <text x="302" y="242">Q3: 343–530d</text>
+              <text x="392" y="242">Q4: &gt; 530d</text>
+            </g>
+            <text x="255" y="264" text-anchor="middle" font-size="9.5" font-weight="600" fill="#475569">Mean Device Age: Stayed = 363d | Churned = 421d • Median Minute Change: Stayed = -3.0% | Churned = -10.0%</text>
+          </svg>
+          <div class="chart-caption">Figure 3: Churn Rate Escalation Across Equipment Age Quartiles &amp; Behavioral Summary</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>Customer Retention &amp; Equipment Upgrade Proposal — Company A</span>
+      <span>Slide 5 of 12</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 6: FEATURE ENGINEERING -->
+  <section class="slide">
+    <div class="slide-body">
+      <div class="header-block">
+        <div>
+          <span class="section-tag">05 • Domain Feature Engineering</span>
+          <h2 class="slide-heading">Translating Telecom Logs into Behavioral Friction Ratios</h2>
+        </div>
+        <span class="header-pill">Domain Signals</span>
+      </div>
+
+      <p>Four domain-specific ratios were engineered prior to model training to capture upgrade fatigue, tariff bill shock, network call quality frustration, and recent usage deceleration:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 26%;">Engineered Feature</th>
+            <th style="width: 34%;">Formula Definition</th>
+            <th style="width: 40%;">Commercial Signal Captured</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>eqp_to_tenure_ratio</code></td>
+            <td><code>eqpdays / (months × 30 + 1)</code></td>
+            <td>Identifies loyal, long-tenure customers still using an outdated handset without an upgrade cycle.</td>
+          </tr>
+          <tr>
+            <td><code>overage_rev_share</code></td>
+            <td><code>ovrrev_Mean / (|rev_Mean| + 1)</code></td>
+            <td>Isolates “bill shock” where out-of-bundle overage charges dominate monthly spend.</td>
+          </tr>
+          <tr>
+            <td><code>failed_call_rate</code></td>
+            <td><code>drop_blk_Mean / (attempt_Mean + 1)</code></td>
+            <td>Normalizes dropped and blocked calls by total call attempts to measure perceived network friction.</td>
+          </tr>
+          <tr>
+            <td><code>recent_vs_6m_mou_ratio</code></td>
+            <td><code>(avg3mou + 1) / (avg6mou + 1)</code></td>
+            <td>Flags recent 3-month voice/usage slowdown relative to the subscriber's 6-month baseline.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Pipeline Integrity:</strong> All transformations, median/mode imputations, and one-hot encodings are fit strictly on the 70,000-customer training partition.
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>Customer Retention &amp; Equipment Upgrade Proposal — Company A</span>
+      <span>Slide 6 of 12</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 7: MODELING & EVALUATION -->
+  <section class="slide">
+    <div class="slide-body">
+      <div class="header-block">
+        <div>
+          <span class="section-tag">06 • Modeling &amp; Evaluation Comparison</span>
+          <h2 class="slide-heading">Benchmarking Logistic Regression vs. XGBoost on 30,000 Test Users</h2>
+        </div>
+        <span class="header-pill">70/30 Stratified Split</span>
+      </div>
+
+      <p>Models were evaluated on the identical 30% stratified test holdout (<span class="gold-text">30,000 subscribers</span>: 15,131 stayed, 14,869 churned) using <strong>ROC-AUC</strong> (primary ranking metric) alongside Accuracy and Macro F1:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 28%;">Model Architecture</th>
+            <th style="width: 16%;">Primary Metric (ROC-AUC)</th>
+            <th style="width: 14%;">Accuracy</th>
+            <th style="width: 14%;">Macro F1</th>
+            <th style="width: 28%;">Operational Assessment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Logistic Regression</strong><br>(Standardized Linear Baseline)</td>
+            <td>~0.625</td>
+            <td>~59.40%</td>
+            <td>~0.5940</td>
+            <td>Provides transparent linear coefficients but misses non-linear device-usage thresholds.</td>
+          </tr>
+          <tr class="row-accent">
+            <td><strong>XGBoost Classifier</strong><br>(<code>n_estimators=300, max_depth=6</code>)</td>
+            <td><span class="gold-text">~0.696</span></td>
+            <td><span class="gold-text">64.02%</span></td>
+            <td><span class="gold-text">0.6403</span></td>
+            <td>Captures non-linear interactions across device age, tenure, and usage; selected for scoring.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="metric-row">
+        <div class="metric-tile">
+          <div class="m-val">9,669 / 14,869</div>
+          <div class="m-txt">True Churners Correctly Captured (65.0% Recall)</div>
+        </div>
+        <div class="metric-tile">
+          <div class="m-val">9,536 / 15,131</div>
+          <div class="m-txt">Retained Customers Correctly Classified (63.0%)</div>
+        </div>
+        <div class="metric-tile">
+          <div class="m-val">0.6403</div>
+          <div class="m-txt">Balanced Macro Precision &amp; Recall across Classes</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>Customer Retention &amp; Equipment Upgrade Proposal — Company A</span>
+      <span>Slide 7 of 12</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 8: XGBOOST DIAGNOSTICS & FEATURE IMPORTANCE -->
+  <section class="slide">
+    <div class="slide-body">
+      <div class="header-block">
+        <div>
+          <span class="section-tag">07 • Model Diagnostics &amp; Feature Importance</span>
+          <h2 class="slide-heading">Confusion Matrix &amp; Top Predictive Drivers in XGBoost</h2>
+        </div>
+        <span class="header-pill">Model Interpretability</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="dark-card">
+          <h3><span class="dot-gold"></span> What Drives Churn Predictions?</h3>
+          <ul>
+            <li><strong>#1 Driver — Equipment Age (<code>eqpdays</code>):</strong> Single strongest predictor of churn risk, confirming device lifecycle fatigue.</li>
+            <li><strong>#2 &amp; #3 Drivers — Tenure &amp; Device Condition:</strong> Account duration (<code>months</code>) and new vs. refurbished handset status (<code>refurb_new_N</code>).</li>
+            <li><strong>Usage &amp; Pricing Signals:</strong> Handset price tier (<code>hnd_price</code>), mean minutes (<code>mou_Mean</code>), and minute change (<code>change_mou</code>) rank among top behavioral predictors.</li>
+          </ul>
+        </div>
+
+        <div class="chart-frame">
+          <!-- Combined Vector Chart: XGBoost Confusion Matrix + Top Important Features -->
+          <svg viewBox="0 0 490 275" xmlns="http://www.w3.org/2000/svg">
+            <rect width="490" height="275" fill="#ffffff"/>
+            <!-- Left: Confusion Matrix -->
+            <text x="115" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">XGBoost Confusion Matrix</text>
+            <text x="115" y="36" text-anchor="middle" font-size="9" fill="#475569">Predicted: Stayed (0) | Churned (1)</text>
+
+            <!-- Matrix Cells -->
+            <rect x="42" y="45" width="72" height="82" fill="#0f3d7a" rx="3"/>
+            <text x="78" y="83" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">9,536</text>
+            <text x="78" y="99" text-anchor="middle" font-size="8.5" fill="#dbeafe">True Neg</text>
+
+            <rect x="118" y="45" width="72" height="82" fill="#dce7f7" rx="3"/>
+            <text x="154" y="83" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">5,595</text>
+            <text x="154" y="99" text-anchor="middle" font-size="8.5" fill="#475569">False Pos</text>
+
+            <rect x="42" y="131" width="72" height="82" fill="#e6eef9" rx="3"/>
+            <text x="78" y="169" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">5,200</text>
+            <text x="78" y="185" text-anchor="middle" font-size="8.5" fill="#475569">False Neg</text>
+
+            <rect x="118" y="131" width="72" height="82" fill="#08306b" rx="3"/>
+            <text x="154" y="169" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">9,669</text>
+            <text x="154" y="185" text-anchor="middle" font-size="8.5" fill="#dbeafe">True Pos</text>
+
+            <text x="24" y="88" text-anchor="middle" font-size="9" font-weight="600" fill="#334155" transform="rotate(-90 24 88)">Actual 0</text>
+            <text x="24" y="174" text-anchor="middle" font-size="9" font-weight="600" fill="#334155" transform="rotate(-90 24 174)">Actual 1</text>
+            <text x="78" y="228" text-anchor="middle" font-size="9" font-weight="600" fill="#334155">Pred 0</text>
+            <text x="154" y="228" text-anchor="middle" font-size="9" font-weight="600" fill="#334155">Pred 1</text>
+
+            <!-- Right: Top Features -->
+            <text x="355" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Top Important Features</text>
+            <g font-size="8.8" fill="#1e293b" text-anchor="end">
+              <text x="288" y="54">eqpdays</text><rect x="294" y="45" width="175" height="11" fill="#1d1128" rx="2"/>
+              <text x="288" y="72">months</text><rect x="294" y="63" width="110" height="11" fill="#35193e" rx="2"/>
+              <text x="288" y="90">refurb_new_N</text><rect x="294" y="81" width="98" height="11" fill="#511e51" rx="2"/>
+              <text x="288" y="108">ethnic_Z</text><rect x="294" y="99" width="75" height="11" fill="#70235f" rx="2"/>
+              <text x="288" y="126">hnd_price</text><rect x="294" y="117" width="73" height="11" fill="#8f2968" rx="2"/>
+              <text x="288" y="144">asl_flag_Y</text><rect x="294" y="135" width="71" height="11" fill="#ad346a" rx="2"/>
+              <text x="288" y="162">uniqsubs</text><rect x="294" y="153" width="60" height="11" fill="#c94767" rx="2"/>
+              <text x="288" y="180">mou_Mean</text><rect x="294" y="171" width="58" height="11" fill="#df6263" rx="2"/>
+              <text x="288" y="198">change_mou</text><rect x="294" y="189" width="55" height="11" fill="#ee8367" rx="2"/>
+              <text x="288" y="216">dualband_Y</text><rect x="294" y="207" width="50" height="11" fill="#f5a778" rx="2"/>
+            </g>
+            <text x="380" y="236" text-anchor="middle" font-size="9" font-weight="600" fill="#475569">Relative Feature Importance (Gain)</text>
+          </svg>
+          <div class="chart-caption">Figure 4: XGBoost Test Confusion Matrix &amp; Top Predictive Features</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>Customer Retention &amp; Equipment Upgrade Proposal — Company A</span>
+      <span>Slide 8 of 12</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 9: ACTIONABLE BUSINESS PROPOSAL -->
+  <section class="slide">
+    <div class="slide-body">
+      <div class="header-block">
+        <div>
+          <span class="section-tag">08 • Actionable Business Proposal</span>
+          <h2 class="slide-heading">Two-Pillar Precision Retention &amp; Equipment Upgrade Program</h2>
+        </div>
+        <span class="header-pill">Commercial Strategy</span>
+      </div>
+
+      <p>Company A scores active subscribers monthly and intervenes exclusively within the <span class="gold-text">top 20% highest-risk segment</span> using trigger-matched commercial offers:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 23%;">Program Pillar</th>
+            <th style="width: 27%;">Target Eligibility Rule</th>
+            <th style="width: 30%;">Commercial Offer Design</th>
+            <th style="width: 20%;">Channel</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Pillar 1: Subsidized Handset Upgrade</strong></td>
+            <td>Top 20% churn risk AND <code>eqpdays &gt; 420</code> AND tenure <code>months &gt; 12</code>.</td>
+            <td>0%-interest device installment plan or partner handset upgrade voucher conditioned on a 12-month contract renewal.</td>
+            <td>Outbound Telesales &amp; Retail Stores</td>
+          </tr>
+          <tr>
+            <td><strong>Pillar 2: Plan Right-Sizing &amp; Bonus Data</strong></td>
+            <td>Top 20% churn risk AND (<code>change_mou &lt; -10%</code> OR <code>overage_rev_share &gt; 0.15</code>).</td>
+            <td>Proactive migration to a better-aligned monthly flex bundle plus a 30-day bonus data/minutes top-up.</td>
+            <td>In-App Push &amp; Targeted SMS</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Margin Protection Guardrail:</strong> The bottom 80% low-risk subscriber base receives zero promotional subsidies, preventing unnecessary ARPU dilution.
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>Customer Retention &amp; Equipment Upgrade Proposal — Company A</span>
+      <span>Slide 9 of 12</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 10: QUANTIFIED FINANCIAL IMPACT -->
+  <section class="slide">
+    <div class="slide-body">
+      <div class="header-block">
+        <div>
+          <span class="section-tag">09 • Quantified Financial Impact Simulation</span>
+          <h2 class="slide-heading">Projected 6-Month ROI for Top-20% Precision Targeting</h2>
+        </div>
+        <span class="header-pill">+106.6% Net ROI</span>
+      </div>
+
+      <p>Simulating campaign economics per <span class="gold-text">100,000 subscribers</span> using empirical cohort revenue (~$48.50 median monthly ARPU) and top-decile lift from the XGBoost model:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 44%;">Simulation Component</th>
+            <th style="width: 24%;">Quantified Figure</th>
+            <th style="width: 32%;">Assumption &amp; Methodology</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Targeted High-Risk Cohort (Top 20%)</strong></td>
+            <td>20,000 subscribers</td>
+            <td>Highest predicted churn probability band (~71% true churn concentration).</td>
+          </tr>
+          <tr>
+            <td><strong>True At-Risk Churners Reached</strong></td>
+            <td>~14,200 subscribers</td>
+            <td>Captures ~28.6% of all company churners within just 20% of the subscriber base.</td>
+          </tr>
+          <tr>
+            <td><strong>Incremental Subscribers Retained (15% Lift)</strong></td>
+            <td>~2,130 subscribers</td>
+            <td>Conservative 15% conversion lift benchmarked on targeted telecom campaigns.</td>
+          </tr>
+          <tr>
+            <td><strong>Gross 6-Month Revenue Preserved</strong></td>
+            <td>~$619,830</td>
+            <td>2,130 retained subscribers × $48.50 median monthly ARPU × 6 months.</td>
+          </tr>
+          <tr>
+            <td><strong>Total Campaign Incentive Cost ($15 / user)</strong></td>
+            <td>-$300,000</td>
+            <td>20,000 targeted users × $15 blended voucher/bundle subsidy cost.</td>
+          </tr>
+          <tr class="row-accent">
+            <td><strong>Net 6-Month Financial Gain (Net ROI)</strong></td>
+            <td><span class="gold-text">+$319,830 (+106.6% ROI)</span></td>
+            <td>Generates over $319K net positive margin per 100K users while protecting ARPU.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <footer class="slide-footer">
+      <span>Customer Retention &amp; Equipment Upgrade Proposal — Company A</span>
+      <span>Slide 10 of 12</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 11: IMPLEMENTATION ROADMAP & RISKS -->
+  <section class="slide">
+    <div class="slide-body">
+      <div class="header-block">
+        <div>
+          <span class="section-tag">10 • Implementation Roadmap &amp; Risk Mitigation</span>
+          <h2 class="slide-heading">Controlled A/B Validation &amp; Operational Safeguards</h2>
+        </div>
+        <span class="header-pill">Governance Plan</span>
+      </div>
+
+      <div class="grid-2-equal">
+        <div class="dark-card">
+          <h3><span class="dot-teal"></span> Phased Rollout Plan (12 Weeks)</h3>
+          <ul>
+            <li><strong>Weeks 1–2 (Batch Scoring):</strong> Automate monthly feature extraction and <code>XGBClassifier</code> scoring to output ranked risk lists.</li>
+            <li><strong>Weeks 3–8 (80/20 A/B Pilot):</strong> Randomly assign 80% of top-risk users to Treatment (Pillar 1/2 offers) and 20% to Holdout Control (no offer).</li>
+            <li><strong>Weeks 9–12 (ROI Audit &amp; Scale):</strong> Measure incremental 60-day retention and net ARPU lift before full rollout and quarterly retraining.</li>
+          </ul>
+        </div>
+
+        <div class="dark-card">
+          <h3><span class="dot-gold"></span> Key Risks &amp; Mitigations</h3>
+          <ul>
+            <li><strong>“Sleeping Dog” Effect:</strong> Outreach can occasionally remind dormant users to cancel. <em>Mitigation:</em> 20% randomized holdout tracks net lift and guides uplift refinement.</li>
+            <li><strong>Involuntary Churn Overlap:</strong> Exclude accounts in active credit/payment suspension from promotional subsidies; route to billing-grace flows.</li>
+            <li><strong>Concept &amp; Tariff Drift:</strong> Monitor population stability (PSI) on <code>eqpdays</code>, <code>rev_Mean</code>, and <code>change_mou</code> quarterly.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Governance Principle:</strong> Offline ROC-AUC validates ranking accuracy, while randomized holdout testing proves true incremental profit before scaling budget.
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>Customer Retention &amp; Equipment Upgrade Proposal — Company A</span>
+      <span>Slide 11 of 12</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 12: REFERENCES -->
+  <section class="slide">
+    <div class="slide-body">
+      <div class="header-block">
+        <div>
+          <span class="section-tag">11 • References &amp; Data Sources</span>
+          <h2 class="slide-heading">List of References</h2>
+        </div>
+        <span class="header-pill">Sources</span>
+      </div>
+
+      <ol style="font-size: 9.5pt; line-height: 1.5;">
+        <li><strong>GCI World 2026 Winter Program.</strong> (2026). <em>Final Assignment Dataset (<code>Client.csv</code> and <code>Record.csv</code>) &amp; Course Reference Materials</em>. Omnicampus. Available at: <code>https://edu.omnicamp.us/en/courses/170/</code></li>
+        <li><strong>National Telecom Regulatory Authority (NTRA) Egypt.</strong> (2024). <em>ICT Indicators &amp; Telecom Market Quarterly Report</em>. Ministry of Communications and Information Technology (MCIT), Egypt. Available at: <code>https://www.tra.gov.eg/</code></li>
+        <li><strong>GSMA Intelligence.</strong> (2024). <em>The Mobile Economy Middle East &amp; North Africa 2024</em>. GSMA.</li>
+        <li><strong>McKinsey &amp; Company.</strong> (2023). <em>Precision Customer Value Management in Telecommunications: Moving Beyond Blanket Retention Discounts</em>. McKinsey Telecom Practice.</li>
+        <li><strong>Verbraken, T., Verbeke, W., &amp; Baesens, B.</strong> (2014). Profit optimizing customer churn prediction with Bayesian network classifiers. <em>Intelligent Data Analysis</em>, 18(1), 3–24.</li>
+        <li><strong>Chen, T., &amp; Guestrin, C.</strong> (2016). XGBoost: A Scalable Tree Boosting System. <em>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</em>, 785–794.</li>
+      </ol>
+
+      <div class="callout">
+        <strong>Portfolio &amp; LinkedIn Ready:</strong> Complete 12-slide presentation combining exploratory analytics, XGBoost modeling diagnostics, and quantified financial impact simulation for Company A.
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>Customer Retention &amp; Equipment Upgrade Proposal — Company A</span>
+      <span>Slide 12 of 12</span>
+    </footer>
+  </section>
+
+</div>
+
+</body>
+</html>
