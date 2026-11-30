@@ -34,8 +34,8 @@ An end-to-end Data Science & Business Analytics project analyzing subscriber beh
 ---
 
 ## 📂 Repository Contents
-- `RaneemAlaa233.ipynb` — Complete Python notebook covering data merging, EDA, feature engineering, model training, diagnostics, and ROI simulation.
-- `RaneemAlaa_Presentation.pdf` — Executive business proposal slide deck summarizing analytical insights and rollout roadmap.
+- `RaneemAlaa-v3.ipynb` — Complete Python notebook covering data merging, EDA, feature engineering, model training, diagnostics, and ROI simulation.
+- `Raneem Alaa — Company A Business Proposal Presentation.pdf` — Executive business proposal slide deck summarizing analytical insights and rollout roadmap.
 
 ---
 
