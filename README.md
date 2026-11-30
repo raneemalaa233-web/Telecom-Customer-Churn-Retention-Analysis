@@ -20,7 +20,7 @@ An end-to-end **Data Science, Machine Learning & Business Analytics** project an
   - `failed_call_rate` (`drop_blk_Mean / (attempt_Mean + 1)`) — normalized dropped/blocked call friction.
   - `recent_vs_6m_mou_ratio` (`(avg3mou + 1) / (avg6mou + 1)`) — recent 3-month minute momentum vs. 6-month baseline.
 - **4. Modeling & Validation:** Benchmarked a regularized **Logistic Regression** baseline against an **XGBoost Classifier** on a stratified 70/30 train-test split (**30,000** test subscribers).
-- ![XGBoost Confusion Matrix and Top Features](IMG_20261130_161007_088.jpg)
+- ![XGBoost Confusion Matrix and Top Features](IMG_20261130_161006_726.jpg)
 - 
 
 ---
@@ -29,6 +29,7 @@ An end-to-end **Data Science, Machine Learning & Business Analytics** project an
 - **Equipment Age Is a Primary Signal:** Churned subscribers hold older handsets on average (**421 days** vs. **363 days** for retained users), with churn exceeding **55%** in the highest equipment-age quartiles.
 - **Usage Momentum Drops Earlier:** Churned subscribers show a steeper median decline in monthly minutes (`change_mou` of **-10.0%** vs. **-3.0%**).
 - **XGBoost Performance:** Achieved **~0.696 ROC-AUC**, **64.02% holdout accuracy**, and **0.6403 Macro F1**, outperforming the linear baseline and highlighting `eqpdays`, `months`, and `refurb_new_N` among top churn drivers.
+![Equipment Age and Churn EDA](IMG_20261130_161007_088.jpg)
 
 ---
 
